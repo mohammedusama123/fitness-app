@@ -1,0 +1,32 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: ai-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/recommendations
+      database: recommendations
+
+  rabbitmq:
+    host: localhost       # default
+    port: 5672            # default
+    username: guest       # default
+    password: guest
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/   # Eureka server URL
+    register-with-eureka: true   # register this service
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true          # ? service were being registered as hp_8080 with this config it is with ip-address
+    ip-address: 127.0.0.1
+
+gemini:
+  api:
+    url: ${GEMINI_URL}
+    key: ${GEMINI_API_KEY}
